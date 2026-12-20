@@ -1,0 +1,56 @@
+// Header: the title at the top of each screen.
+// onBack (optional) shows a back arrow. children (optional) show on the right side.
+
+import React from 'react';
+import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import COLORS from '../constants/colors';
+import Icon from './Icon';
+
+export default function Header({ title, subtitle, onBack, children }) {
+  return (
+    <View style={styles.header}>
+      {onBack ? (
+        <TouchableOpacity style={styles.back} onPress={onBack} accessibilityLabel="Back">
+          <Icon name="arrow-left" size={22} color={COLORS.text} />
+        </TouchableOpacity>
+      ) : null}
+      <View style={styles.texts}>
+        <Text style={styles.title}>{title}</Text>
+        <Text style={styles.subtitle}>{subtitle}</Text>
+      </View>
+      {children}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    paddingHorizontal: 16,
+    paddingTop: 50, // space for the phone status bar
+  },
+  back: {
+    width: 42,
+    height: 42,
+    borderRadius: 21,
+    backgroundColor: COLORS.white,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  texts: {
+    flex: 1,
+  },
+  title: {
+    fontSize: 23,
+    fontWeight: 'bold',
+    color: COLORS.text,
+  },
+  subtitle: {
+    fontSize: 14,
+    color: COLORS.grey,
+  },
+});

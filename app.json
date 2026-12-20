@@ -1,7 +1,7 @@
-{
+﻿{
   "expo": {
-    "name": "group9",
-    "slug": "group9",
+    "name": "SalliWise",
+    "slug": "smart-expense-tracker",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -19,6 +19,10 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "expo-sharing",
+      "expo-font"
+    ]
   }
 }
