@@ -2,17 +2,19 @@
 // onBack (optional) shows a back arrow. children (optional) show on the right side.
 
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity, Image, StyleSheet } from 'react-native';
 import COLORS from '../constants/colors';
 import Icon from './Icon';
 
-export default function Header({ title, subtitle, onBack, children }) {
+export default function Header({ title, subtitle, onBack, logo, children }) {
   return (
     <View style={styles.header}>
       {onBack ? (
         <TouchableOpacity style={styles.back} onPress={onBack} accessibilityLabel="Back">
           <Icon name="arrow-left" size={22} color={COLORS.text} />
         </TouchableOpacity>
+      ) : logo ? (
+        <Image source={logo} style={styles.logo} />
       ) : null}
       <View style={styles.texts}>
         <Text style={styles.title}>{title}</Text>
@@ -44,6 +46,13 @@ const styles = StyleSheet.create({
     borderColor: COLORS.border,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  logo: {
+    width: 44,
+    height: 44,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: COLORS.primaryLight,
   },
   texts: {
     flex: 1,

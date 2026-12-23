@@ -45,7 +45,7 @@ export async function createMonthlyReport(transactions) {
 
   const html = `
     <div style="font-family: Arial; padding: 10px; color: black;">
-      <h1 style="color:${COLORS.primary};">SalliWise</h1>
+      <h1 style="color:${COLORS.primary};">Coin Nest</h1>
       <h3>Monthly Report: ${month}</h3>
       <p>Total Income: <b style="color:green;">${formatLKR(totals.income)}</b></p>
       <p>Total Expenses: <b style="color:red;">${formatLKR(totals.expense)}</b></p>
@@ -61,5 +61,5 @@ export async function createMonthlyReport(transactions) {
       </table>
     </div>`;
 
-  return savePdf(html, `SalliWise-Report-${month}.pdf`);
+  return savePdf(html, `CoinNest-Report-${month}.pdf`);
 }

@@ -41,7 +41,11 @@ export default function HomeScreen({ navigation }) {
 
   return (
     <ScrollView style={styles.screen} keyboardShouldPersistTaps="handled">
-      <Header title="SalliWise" subtitle="Smart Expense Tracker" />
+      <Header
+        title="Coin Nest"
+        subtitle="Smart Expense Tracker"
+        logo={require('../../assets/logo.jpeg')}
+      />
 
       <View style={styles.content}>
         {/* Balance */}
