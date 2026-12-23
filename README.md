@@ -1,4 +1,4 @@
-# SalliWise - Smart Expense Tracker (Group 9)
+# SalliWise - Smart Expense Tracker
 
 A simple money tracker app made with **React Native + Expo (SDK 58)**.
 There is no backend. All data is saved on the phone with **AsyncStorage**.
