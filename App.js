@@ -51,7 +51,7 @@ export default function App() {
   return (
     <DataProvider>
       <NavigationContainer>
-        <StatusBar style="dark" />
+        <StatusBar style="light" />
         <Stack.Navigator screenOptions={{ headerShown: false }}>
           <Stack.Screen name="Main" component={MainTabs} />
           <Stack.Screen name="AddTransaction" component={AddTransactionScreen} />

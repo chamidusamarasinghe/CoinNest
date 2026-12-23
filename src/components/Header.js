@@ -30,6 +30,10 @@ const styles = StyleSheet.create({
     gap: 12,
     paddingHorizontal: 16,
     paddingTop: 50, // space for the phone status bar
+    paddingBottom: 18,
+    backgroundColor: COLORS.primaryDark,
+    borderBottomLeftRadius: 20,
+    borderBottomRightRadius: 20,
   },
   back: {
     width: 42,
@@ -47,10 +51,10 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 23,
     fontWeight: 'bold',
-    color: COLORS.text,
+    color: COLORS.white,
   },
   subtitle: {
     fontSize: 14,
-    color: COLORS.grey,
+    color: COLORS.primaryLight,
   },
 });
