@@ -4,12 +4,12 @@
 // The list can be searched and filtered. Each transaction can be edited or deleted.
 
 import React, { useState } from 'react';
-import { View, Text, TextInput, ScrollView, StyleSheet } from 'react-native';
+import { View, Text, TextInput, StyleSheet } from 'react-native';
 import { useData } from '../context/DataContext';
 import { formatLKR, getTotals } from '../utils/helpers';
 import { confirmDelete } from '../utils/messages';
 import COLORS from '../constants/colors';
-import Header from '../components/Header';
+import Screen from '../components/Screen';
 import Card from '../components/Card';
 import AppButton from '../components/AppButton';
 import ChipRow from '../components/ChipRow';
@@ -18,98 +18,75 @@ import TransactionItem from '../components/TransactionItem';
 
 export default function HomeScreen({ navigation }) {
   const { transactions, deleteTransaction } = useData();
-  const totals = getTotals(transactions);
-
   const [search, setSearch] = useState('');
-  const [filter, setFilter] = useState('All'); // All, Income or Expense
+  const [filter, setFilter] = useState('All');
 
-  // Newest transactions first
-  const sortedList = [...transactions].sort((a, b) => (a.date < b.date ? 1 : -1));
+  const totals = getTotals(transactions);
+  const query = search.trim().toLowerCase();
 
-  // Keep only the transactions that match the filter and the search text
-  const visibleList = sortedList.filter((item) => {
-    const matchesFilter = filter === 'All' || item.type === filter.toLowerCase();
-    const text = `${item.category} ${item.note} ${item.amount}`.toLowerCase();
-    return matchesFilter && text.includes(search.trim().toLowerCase());
-  });
+  // Newest first, then filter by type and search text
+  const visibleList = [...transactions]
+    .sort((a, b) => (a.date < b.date ? 1 : -1))
+    .filter((item) => {
+      const matchesType = filter === 'All' || item.type === filter.toLowerCase();
+      const text = `${item.category} ${item.note} ${item.amount}`.toLowerCase();
+      return matchesType && text.includes(query);
+    });
 
-  // Ask before deleting
-  function handleDelete(item) {
-    const text = `Delete ${item.category} - ${formatLKR(item.amount)}?`;
-    confirmDelete(text, () => deleteTransaction(item.id));
-  }
+  const emptyMessage =
+    transactions.length === 0
+      ? 'No transactions yet. Tap Add Transaction.'
+      : visibleList.length === 0
+        ? 'No transactions match your search.'
+        : null;
 
   return (
-    <ScrollView style={styles.screen} keyboardShouldPersistTaps="handled">
-      <Header
-        title="Coin Nest"
-        subtitle="Smart Expense Tracker"
-        logo={require('../../assets/logo.jpeg')}
-      />
-
-      <View style={styles.content}>
-        {/* Balance */}
-        <View style={styles.balanceCard}>
-          <Text style={styles.balanceLabel}>Current Balance</Text>
-          <Text style={styles.balance}>{formatLKR(totals.balance)}</Text>
-        </View>
-
-        {/* Total income and total expenses */}
-        <View style={styles.row}>
-          <Card style={styles.half}>
-            <Text style={styles.small}>Total Income</Text>
-            <Text style={[styles.amount, { color: COLORS.income }]}>{formatLKR(totals.income)}</Text>
-          </Card>
-          <Card style={styles.half}>
-            <Text style={styles.small}>Total Expenses</Text>
-            <Text style={[styles.amount, { color: COLORS.expense }]}>{formatLKR(totals.expense)}</Text>
-          </Card>
-        </View>
-
-        <AppButton title="Add Transaction" icon="plus" onPress={() => navigation.navigate('AddTransaction')} />
-
-        {/* Search and filter */}
-        <Text style={styles.heading}>Transactions</Text>
-        <View style={styles.searchBox}>
-          <Icon name="magnify" color={COLORS.grey} />
-          <TextInput
-            style={styles.searchInput}
-            value={search}
-            onChangeText={setSearch}
-            placeholder="Search note, category or amount"
-            placeholderTextColor={COLORS.grey}
-          />
-        </View>
-        <ChipRow options={['All', 'Income', 'Expense']} selected={filter} onSelect={setFilter} />
-
-        {/* List of transactions */}
-        {transactions.length === 0 ? (
-          <Text style={styles.empty}>No transactions yet. Tap Add Transaction.</Text>
-        ) : null}
-        {transactions.length > 0 && visibleList.length === 0 ? (
-          <Text style={styles.empty}>No transactions match your search.</Text>
-        ) : null}
-        {visibleList.map((item) => (
-          <TransactionItem
-            key={item.id}
-            item={item}
-            onEdit={() => navigation.navigate('AddTransaction', { transaction: item })}
-            onDelete={() => handleDelete(item)}
-          />
-        ))}
+    <Screen title="Coin Nest" subtitle="Smart Expense Tracker" logo={require('../../assets/logo.jpeg')}>
+      <View style={styles.balanceCard}>
+        <Text style={styles.balanceLabel}>Current Balance</Text>
+        <Text style={styles.balance}>{formatLKR(totals.balance)}</Text>
       </View>
-    </ScrollView>
+
+      <View style={styles.row}>
+        <Card style={styles.half}>
+          <Text style={styles.small}>Total Income</Text>
+          <Text style={[styles.amount, { color: COLORS.income }]}>{formatLKR(totals.income)}</Text>
+        </Card>
+        <Card style={styles.half}>
+          <Text style={styles.small}>Total Expenses</Text>
+          <Text style={[styles.amount, { color: COLORS.expense }]}>{formatLKR(totals.expense)}</Text>
+        </Card>
+      </View>
+
+      <AppButton title="Add Transaction" icon="plus" onPress={() => navigation.navigate('AddTransaction')} />
+
+      <Text style={styles.heading}>Transactions</Text>
+      <View style={styles.searchBox}>
+        <Icon name="magnify" color={COLORS.grey} />
+        <TextInput
+          style={styles.searchInput}
+          value={search}
+          onChangeText={setSearch}
+          placeholder="Search note, category or amount"
+          placeholderTextColor={COLORS.grey}
+        />
+      </View>
+      <ChipRow options={['All', 'Income', 'Expense']} selected={filter} onSelect={setFilter} />
+
+      {emptyMessage ? <Text style={styles.empty}>{emptyMessage}</Text> : null}
+      {visibleList.map((item) => (
+        <TransactionItem
+          key={item.id}
+          item={item}
+          onEdit={() => navigation.navigate('AddTransaction', { transaction: item })}
+          onDelete={() => confirmDelete(`Delete ${item.category} - ${formatLKR(item.amount)}?`, () => deleteTransaction(item.id))}
+        />
+      ))}
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-    backgroundColor: COLORS.background,
-  },
-  content: {
-    padding: 16,
-  },
   balanceCard: {
     backgroundColor: COLORS.primary,
     borderRadius: 16,
@@ -168,6 +145,6 @@ const styles = StyleSheet.create({
   empty: {
     color: COLORS.grey,
     textAlign: 'center',
-    padding: 10,
+    marginTop: 20,
   },
 });
